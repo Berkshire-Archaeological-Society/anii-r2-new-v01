@@ -23,7 +23,7 @@ file_action_dropdown = ["Import",separator,"Save"]
 view_action_dropdown = []
 help_action_dropdown = ["Anchurus Website"]
 query_action_dropdown = [("List Query","List query"),("Insert Query","Insert query"),("Import Query ","Import query")]
-sys_admin_action_dropdown = [("List System Users","List Users"),("Insert System User","Insert User"),("Import System Users","Import Users"),("List Online Users","List Online Users"),separator,("List DBDiary","List dbdiary"),separator,("List Sites","List Site"),("Insert Site","Insert Site")]
+sys_admin_action_dropdown = [("List System Users","List Users"),("Insert System User","Insert User"),("Import System Users","Import Users"),("List Online Users","List Online Users"),("Export DB Tables","Export DB-Tables"),separator,("List DBDiary","List dbdiary"),separator,("List Sites","List Site"),("Insert Site","Insert Site")]
 site_leader_action_dropdown = [("List System Users","List Users"),separator,("List DBDiary","List dbdiary"),separator,("List Sites","List Site")]
 site_admin_action_dropdown = [(separator,separator),("List Site Users","List siteuserrole"),("Insert Site User","Insert siteuserrole"),("Import Site Users","Import siteuserrole")]
 #

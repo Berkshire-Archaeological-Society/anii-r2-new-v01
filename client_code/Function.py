@@ -55,6 +55,9 @@ def create_work_space(type,data_list):
   elif action == "list":
     work_space = TableList("",table_name,data_list,type,page_info)
   #
+  elif action == "export":
+    work_space = ExporDBTables()
+  #
   elif action == "import":
     work_space = ImportForm()
   #  
