@@ -19,6 +19,7 @@ class ExportTableRowTemplate(ExportTableRowTemplateTemplate):
     self.label_source.text = f"({self.item['source'].upper()})"
 
     # Any code you write here will run before the form opens
+  @handle("checkbox_table", "change")
   def checkbox_table_change(self, **event_args):
       # Update the underlying dict directly
       self.item['selected'] = self.checkbox_table.checked

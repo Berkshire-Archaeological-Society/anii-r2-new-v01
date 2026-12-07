@@ -1,6 +1,7 @@
 <anvil-form container="ColumnPanel">
-  <anvil-component type="Label" name="label_title" prop:text="Export Database Tables" prop:font_size="18" container:grid_position="TNDRLJ,BJYQQF"></anvil-component>
+  <anvil-component type="Label" name="label_title" prop:text="Export Database Tables - generates a gzipped tar file of CSV files of selected tables" prop:font_size="18" container:grid_position="TNDRLJ,BJYQQF"></anvil-component>
   <anvil-component type="CheckBox" name="checkbox_select_all" prop:text="Select All Tables" prop:checked="true" container:grid_position="CIZNDP,KVDABN"></anvil-component>
+  <anvil-component type="Spacer" name="spacer_1" prop:height='"1"' container:grid_position="JCOTTF,CRSUWM" container:row_background="#D0D7DE"></anvil-component>
   <anvil-component type="RepeatingPanel" name="repeating_panel_tables" prop:item_template="anii_r2_new_v01.ExportDBTables.ExportTableRowTemplate" container:grid_position="BKZEYH,YSBCSQ"></anvil-component>
   <anvil-component type="Label" name="label_status" container:grid_position="JYEMLB,IKNCKI"></anvil-component>
   <anvil-component type="Button" name="button_export" prop:text="Export Selected Tables" prop:role="outlined-button" prop:align="left" container:grid_position="QGKETT,ILOZBL"></anvil-component>

@@ -30,6 +30,7 @@ class ExportDBTables(ExportDBTablesTemplate):
     self.repeating_panel_tables.items = self.table_items
     self._sync_select_all_state()
 
+  @handle("checkbox_select_all", "change")
   def checkbox_select_all_change(self, **event_args):
     """Toggles every table row to match the 'Select All' checkbox."""
     is_checked = self.checkbox_select_all.checked
@@ -59,6 +60,7 @@ class ExportDBTables(ExportDBTablesTemplate):
       self.button_export.enabled = (self.current_export_id is None)
       self.button_export.text = f"Export {selected_count} of {total_count} Tables (.tar.gz)"
 
+  @handle("button_export", "click")
   def button_export_click(self, **event_args):
     selected_names = [item['name'] for item in self.table_items if item['selected']]
     if not selected_names:
