@@ -1,6 +1,33 @@
 allow_embedding: false
 correct_dependency_ids: {dep_u7h63wh2m50rm: C6ZZPAPN4YYF5NVJ}
 db_schema:
+  exports:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: user
+      target: users
+      type: link_single
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: status
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: progress
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      client_hidden: false
+      name: archive_file
+      type: media
+    - admin_ui: {order: 4, width: 200}
+      client_hidden: false
+      name: created_at
+      type: datetime
+    indexes: []
+    server: full
+    title: exports
   saved_workareas:
     client: none
     columns:
