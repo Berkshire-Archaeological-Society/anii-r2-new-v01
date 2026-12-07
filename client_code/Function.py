@@ -13,6 +13,7 @@ import re
 # Global Functions
 from . import Global
 
+from .ExportDBTables import ExportDBTables
 from ListContexts import ListContexts
 from ListFinds import ListFinds
 from ListSites import ListSites
@@ -56,7 +57,7 @@ def create_work_space(type,data_list):
     work_space = TableList("",table_name,data_list,type,page_info)
   #
   elif action == "export":
-    work_space = ExporDBTables()
+    work_space = ExportDBTables()
   #
   elif action == "import":
     work_space = ImportForm()
