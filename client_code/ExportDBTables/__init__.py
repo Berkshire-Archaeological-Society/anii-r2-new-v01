@@ -78,6 +78,7 @@ class ExportDBTables(ExportDBTablesTemplate):
       self.label_status.text = f"Could not start export: {e}"
       self._reset_controls()
 
+  @handle("timer_export_poll", "tick")
   def timer_export_poll_tick(self, **event_args):
     if not self.current_export_id:
       self.timer_export_poll.interval = 0
