@@ -109,7 +109,7 @@ class ImportForm(ImportFormTemplate):
         self.last_log_index = len(final_logs)
         Function.scroll_log_to_bottom(self.message_log)
         
-      self.import_progress_msg.text += " Import file processing completed."
+      self.import_progress_msg.text = "Import file processing completed."
       # 4. Fetch the return message from the completed task
       msg = self.active_task.get_return_value()
       #print(f"Completed Task {msg}")
