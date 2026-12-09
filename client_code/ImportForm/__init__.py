@@ -112,8 +112,10 @@ class ImportForm(ImportFormTemplate):
       self.import_progress_msg.text += " Import file processing completed."
       # 4. Fetch the return message from the completed task
       msg = self.active_task.get_return_value()
-      #extract DBAcontrol from task return value
-      Global.DBAcontrol = msg.split("Change ID:")[1].strip()
+      print(f"Completed Task {msg}")
+      if "Change ID:" in msg:
+        #extract DBAcontrol from task return value
+        Global.DBAcontrol = msg.split("Change ID:")[1].strip()
       self.message_log.text += msg
       self.message_log.text += "--- FINISHED ---"
       # Auto-scroll to the latest log line
