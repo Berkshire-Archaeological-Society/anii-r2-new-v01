@@ -175,8 +175,8 @@ class ImportForm(ImportFormTemplate):
       csv_name = "Template_" + Global.table_name + ".csv"
     else:
       # table users is a special case (for the Anvil users DB table)
-      data_list = {"email": None, "password": None, "systemrole": None, "initials": None, "firstname": None, "lastname": None}
-      col_order = {"email": 1, "password": 2, "systemrole": 3, "initials": 4, "firstname": 5, "lastname": 6}
+      data_list = {"email": None, "password": None, "systemrole": None, "initials": None, "firstname": None, "lastname": None, "enabled": None}
+      col_order = {"email": 1, "password": 2, "systemrole": 3, "initials": 4, "firstname": 5, "lastname": 6, "enabled": 7}
       csv_name = "Template_system_" + Global.table_name + ".csv"
     csv_file = anvil.server.call('create_csv',[data_list],[col_order],csv_name)
     anvil.media.download(csv_file)
