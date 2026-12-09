@@ -56,7 +56,8 @@ db_schema:
   users:
     client: none
     columns:
-    - admin_ui: {width: 200}
+    - admin_ui: {order: 0.8125, width: 200}
+      client_hidden: false
       name: email
       type: string
     - admin_ui: {width: 200}
@@ -86,19 +87,23 @@ db_schema:
     - admin_ui: {order: 11, width: 200}
       name: mfa
       type: simpleObject
-    - admin_ui: {order: 12, width: 200}
+    - admin_ui: {order: -1, width: 200}
+      client_hidden: false
       name: initials
       type: string
-    - admin_ui: {order: 13, width: 200}
+    - admin_ui: {order: 0.5, width: 200}
+      client_hidden: false
       name: firstname
       type: string
-    - admin_ui: {order: 14, width: 200}
+    - admin_ui: {order: 0.75, width: 200}
+      client_hidden: false
       name: lastname
       type: string
-    - admin_ui: {order: 15, width: 200}
+    - admin_ui: {order: 0.875, width: 200}
+      client_hidden: false
       name: systemrole
       type: string
-    - admin_ui: {order: 16, width: 200}
+    - admin_ui: {order: 2.5, width: 200}
       client_hidden: false
       name: last_seen
       type: datetime
