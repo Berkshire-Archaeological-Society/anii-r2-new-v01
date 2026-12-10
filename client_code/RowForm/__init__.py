@@ -732,12 +732,12 @@ class RowForm(RowFormTemplate):
         # Handle custom radio/checkbox containers (including 'Other' text input)
         elif isinstance(getattr(field_comp, "tag", None), dict) and "options_controls" in field_comp.tag:
           val = Function.get_custom_select_value(field_comp)
-          print(f"Submit: {val}")
+          #print(f"Submit: {val}")
           if isinstance(val, list):
               row_list[col_name] = ", ".join(val) if val else None
           else:
               row_list[col_name] = val
-          print(row_list[col_name])
+          #print(row_list[col_name])
         # set empty fields to None
         if row_list[col_name] in ["","\n"," "]:
           row_list[col_name] = None
@@ -745,7 +745,7 @@ class RowForm(RowFormTemplate):
       del_workspace = False
       if action in ["add","insert"]:
         ret = anvil.server.call("row_insert",Global.site_id,table_name,row_list)
-        print(f"row_insert return: {ret}")
+        #print(f"row_insert return: {ret}")
         # if success then goto list contexts
         if ret[:2] == "OK":
           msg = "Row has been successfully inserted to the database."
