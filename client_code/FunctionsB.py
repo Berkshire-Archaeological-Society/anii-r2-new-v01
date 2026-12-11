@@ -135,6 +135,7 @@ def create_table_columns(column_list,work_area):
   
   # assign the columns titles to the grid columns
   work_area["table"].columns = columns_titles
+  #print(columns_titles)
   return
   
 def table_list_refresh(self):
@@ -147,7 +148,7 @@ def table_list_refresh(self):
   else:
     #print(Global.table_name)
     self.repeating_panel_1.items, Global.col_order = anvil.server.call("table_get",Global.site_id,Global.table_name)
-    #print(Global.col_order)
+    print(Global.col_order)
     #Global.col_order = data_list[1]
     #self.repeating_panel_1.items = data_list[0]
     #print(data_list[0])
