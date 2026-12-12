@@ -53,6 +53,10 @@ class Main(MainTemplate):
     #Global.table_column_with_dropdown = globals_from_config["table_column_with_dropdown"]
     #Global.table_column_with_list = globals_from_config["table_column_with_list"]
     Global.TextArea_columns = globals_from_config["TextArea_columns"]
+    #
+    print(Global.role_access)
+    Global.role_access = globals_from_config["role_access"]
+    print(f"from config: {Global.role_access}")
 
     # TextArea_columns_new has format {'tableA': ['colX'],'tableB': ['colY', 'colZ']} 
     
