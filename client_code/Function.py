@@ -31,6 +31,59 @@ from Help import Help
 from Draw import Draw
 #from Workarea import Workarea
 
+import re
+
+MARIADB_INT_TYPES = {
+    "TINYINT",
+    "SMALLINT",
+    "MEDIUMINT",
+    "INT",
+    "INTEGER",
+    "BIGINT",
+}
+
+def is_mariadb_int(datatype_str: str, include_bool: bool = False) -> bool:
+    if not isinstance(datatype_str, str):
+        return False
+    
+    # Extract the leading type keyword (ignores length like (11) or attributes like UNSIGNED)
+    match = re.match(r"^\s*([a-zA-Z]+)", datatype_str)
+    if not match:
+        return False
+    
+    base_type = match.group(1).upper()
+    
+    # Optional: treat BOOL / BOOLEAN (which MariaDB maps to TINYINT(1)) as int
+    if include_bool and base_type in {"BOOL", "BOOLEAN"}:
+        return True
+        
+    # Note: In MariaDB, TINYINT(1) is often used for booleans
+    if not include_bool and datatype_str.strip().upper().startswith("TINYINT(1)"):
+        return False
+        
+    return base_type in MARIADB_INT_TYPES
+
+def is_mariadb_int(datatype_str: str, include_bool: bool = False) -> bool:
+    if not isinstance(datatype_str, str):
+        return False
+    
+    # Extract the leading type keyword (ignores length like (11) or attributes like UNSIGNED)
+    match = re.match(r"^\s*([a-zA-Z]+)", datatype_str)
+    if not match:
+        return False
+    
+    base_type = match.group(1).upper()
+    
+    # Optional: treat BOOL / BOOLEAN (which MariaDB maps to TINYINT(1)) as int
+    if include_bool and base_type in {"BOOL", "BOOLEAN"}:
+        return True
+        
+    # Note: In MariaDB, TINYINT(1) is often used for booleans
+    if not include_bool and datatype_str.strip().upper().startswith("TINYINT(1)"):
+        return False
+        
+    return base_type in MARIADB_INT_TYPES
+
 def create_work_space(type,data_list):
   #print("Work space to create is: ",type)
   page_info = {}

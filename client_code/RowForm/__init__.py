@@ -214,7 +214,7 @@ class RowForm(RowFormTemplate):
         input.add_event_handler('change',self.input_change)
         max_length = 100
         
-      elif column_type in ["bool", "tinyint(1)"]:
+      elif column_type in ["bool" "boolean", "tinyint(1)"]:
         #input = TextBox(placeholder=column_name)
         input = DropDown(items=["True", "False"],placeholder=column_name)
         input.add_event_handler('change',self.input_change)
@@ -299,10 +299,10 @@ class RowForm(RowFormTemplate):
         )
         input_error.foreground = "#FF0000"
         self.validator.require(
-           input, ["change"], lambda dd: dd.selected_value is not None, input_error
+           input, ["change"], lambda dd: dd.selected_value is not None, input_error 
         )
 
-      elif column_name in ["YearEnd","YearStart","Year","ContextYear","SurveyYear"]:
+      elif column_name in ["YearEnd","YearStart","Year","ContextYear","SurveyYear"] or input_type in ["year"]:
         input_error.text = "Enter a correct year format (-2147483648 to 2147483647)"
         input_error.foreground ="#FF0000"
         # 
@@ -319,7 +319,7 @@ class RowForm(RowFormTemplate):
         # 
         self.validator.require_text_field(input,input_error)
 
-      elif column_name in ["Email","email"]:
+      elif column_name in ["Email","email"] or input_type in ["email"]:
         input_error.text = "You must enter an email address"
         input_error.foreground ="#FF0000"
         self.validator.require(
@@ -329,7 +329,7 @@ class RowForm(RowFormTemplate):
           input_error
         )
 
-      elif column_name == "BNGRcentroid":
+      elif column_name == "BNGRcentroid" or input_type in ["BNGRcentroid"]:
         input_error.text = "Please enter BNGR coor"
         input_error.foreground ="#FF0000"
         # 
@@ -340,7 +340,7 @@ class RowForm(RowFormTemplate):
           input_error
         )
 
-      elif column_name.endswith("Percentage"):
+      elif column_name.endswith("Percentage") or input_type in ["percentage"]:
         input_error.text = "Please enter a percentage value between 0-100 (format 999.999)"
         input_error.foreground ="#FF0000"
         # 
@@ -351,7 +351,7 @@ class RowForm(RowFormTemplate):
           input_error
         )
       
-      elif column_type[:3] == "int":
+      elif column_type[:3] == "int" or is_mariadb_int(column_type):
         input_error.text = "Please enter a valid whole number"
         input_error.foreground ="#FF0000"
         # 
